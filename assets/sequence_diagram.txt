@@ -1,0 +1,87 @@
+# https://sequencediagram.org
+
+actor Admin
+actor User
+participant UI
+participant exchange-service
+entity Queue
+participant user-service
+participant currency-service
+
+==AUTHENTICATION==
+
+User->UI: sign in
+activate UI
+UI->user-service: POST /signin
+activate user-service
+UI<--user-service: OK
+deactivate user-service
+User<--UI: Home screen
+deactivate UI
+
+==TRANSACTION==
+
+exchange-service->>Queue: subscribe
+Queue<<-user-service: subscribe
+Queue<<-currency-service: subscribe
+
+User->UI: place order
+activate UI
+UI->exchange-service: POST /orders
+activate exchange-service
+exchange-service->exchange-service: search for match
+activate exchange-service
+space 9.6
+deactivate exchange-service
+space -13.6
+UI<--exchange-service: order placed
+deactivate exchange-service
+User<--UI: order placed
+deactivate UI
+
+opt match found
+
+exchange-service->>Queue: publish {order_id, user_id, \npair_code, action, units, ...}
+Queue-->>user-service: event
+activate user-service
+note over user-service: reserve \ncredit
+Queue<<-user-service: publish \nreservation outcome
+deactivate user-service
+exchange-service<<--Queue: event
+activate exchange-service
+
+opt trade executed
+exchange-service->>Queue: publish {trade_id, ...}
+deactivate exchange-service
+Queue-->>user-service: event
+Queue-->>currency-service: event
+end
+
+end
+
+==ADMIN==
+
+create Admin
+
+Admin->UI: create currency
+activate UI
+UI->currency-service: POST /currencies
+activate currency-service
+currency-service->>Queue: currency
+Queue-->>user-service: event
+UI<--currency-service: currency created
+deactivate currency-service
+Admin<--UI: currency created
+deactivate UI
+
+Admin->UI: create currency-pair
+activate UI
+UI->currency-service: POST /pairs
+activate currency-service
+currency-service->>Queue:pair
+Queue-->>user-service: event
+Queue-->>exchange-service: event
+UI<--currency-service:pair created
+deactivate currency-service
+Admin<--UI: pair created
+deactivate UI

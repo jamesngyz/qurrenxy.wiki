@@ -16,6 +16,10 @@ Microservice architecture and implementation, demonstrated in the form of a simp
   * Optimistic locking
   * Pessimistic locking
 
+## Sequence diagram
+
+![sequence diagram](assets/sequence_diagram_x2.png)
+
 ## Services
 
 <table>
