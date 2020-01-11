@@ -1,0 +1,38 @@
+// https://dbdiagram.io
+// horizontal-spacing: 96px
+// vertical-spacing: 32px
+
+TABLE order {
+  id UUID [PK]
+  user UUID
+  currency_pair UUID
+  quotation numeric
+  action text
+  units_ordered numeric
+  units_filled numeric
+  created_at datetimetz
+  updated_at datetimetz
+}
+
+REF: currency_pair.id < order.currency_pair
+
+TABLE trade {
+  id UUID [PK]
+  purchaser UUID
+  seller UUID
+  currency_pair UUID
+  quotation numeric
+  units numeric
+  created_at datetimetz
+}
+
+REF: currency_pair.id < trade.currency_pair
+
+TABLE currency_pair {
+  id UUID [PK]
+  code text
+
+  INDEXES {
+    code [UNIQUE]
+  }
+}

@@ -1,0 +1,39 @@
+// https://dbdiagram.io
+// horizontal-spacing: 96px
+// vertical-spacing: 32px
+
+TABLE currency {
+  id UUID [PK]
+  code text
+  name text
+  status text
+  created_at datetimetz
+  created_by text
+  updated_at datetimetz
+  updated_by text
+
+  INDEXES {
+    code [UNIQUE]
+    name [UNIQUE]
+  }
+}
+
+TABLE currency_pair {
+  id UUID [PK]
+  code text
+  base_currency UUID
+  quote_currency UUID
+  status text
+  created_at datetimetz
+  created_by text
+  updated_at datetimetz
+  updated_by text
+  
+  INDEXES {
+    code [UNIQUE]
+    (base_currency, quote_currency) [UNIQUE]
+  }
+}
+
+REF: currency.id < currency_pair.base_currency
+REF: currency.id < currency_pair.quote_currency

@@ -137,6 +137,20 @@ Microservice architecture and implementation, demonstrated in the form of a simp
   </tr>
 </table>
 
+## Entities
+
+### User Service
+
+![ERD - User Service](assets/entity_relationship_diagram-user_service.png)
+
+### Exchange Service
+
+![ERD - Exchange Service](assets/entity_relationship_diagram-exchange_service.png)
+
+### Currency Service
+
+![ERD - Currency Service](assets/entity_relationship_diagram-currency_service.png)
+
 ## Screens
 
 <table>

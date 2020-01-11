@@ -1,0 +1,80 @@
+// https://dbdiagram.io
+// horizontal-spacing: 96px
+// vertical-spacing: 32px
+
+TABLE wallet {
+  id numeric [PK]
+  person UUID
+  currency UUID
+  balance numeric
+
+  INDEXES {
+    (person, currency) [UNIQUE]
+  }
+}
+
+REF: person.id < wallet.person
+REF: currency.id < wallet.currency
+
+TABLE person {
+  id UUID [PK]
+  username text
+  password_hash text
+  email text
+  bio text
+  role text
+  status text
+  created_at datetimetz
+  updated_at datetimetz
+
+  INDEXES {
+    username [UNIQUE]
+    email [UNIQUE]
+  }
+}
+
+TABLE ledger_entry {
+  id numeric [PK, increment]
+  trade UUID
+  person UUID
+  currency UUID
+  entry_type text
+  amount UUID
+  created_at datetimetz
+
+  INDEXES {
+    (trade, person, currency, entry_type) [UNIQUE]
+  }
+}
+
+REF: trade.id < ledger_entry.trade
+REF: person.id < ledger_entry.person
+REF: currency.id < ledger_entry.currency
+
+TABLE trade {
+  id UUID [PK]
+}
+
+TABLE currency {
+  id UUID [PK]
+  code text
+
+  INDEXES {
+    code [UNIQUE]
+  }
+}
+
+TABLE currency_pair {
+  id UUID [PK]
+  code text [NOT NULL]
+  base_currency UUID [NOT NULL]
+  quote_currency UUID [NOT NULL]
+  
+  INDEXES {
+    code [UNIQUE]
+    (base_currency, quote_currency) [UNIQUE]
+  }
+}
+
+REF: currency.id < currency_pair.base_currency
+REF: currency.id < currency_pair.quote_currency
